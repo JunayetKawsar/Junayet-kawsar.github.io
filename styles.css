@@ -774,6 +774,11 @@ ul, ol { list-style: none; }
 /* ---------- Contact: layered night scene ---------- */
 
 .contact {
+  /* Neo-Japanese palette, scoped to this section */
+  --red: #d51f32;
+  --red-deep: #8f1220;
+  --white: #e5e1df;
+  --grey: #8a8a8a;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -863,11 +868,11 @@ ul, ol { list-style: none; }
   border-radius: 50%;
   display: block;
   background:
-    radial-gradient(circle at 36% 32%, #ff7d68 0%, #f04438 30%, #d81f26 56%, #a81218 79%, #7d0b10 100%);
+    radial-gradient(circle at 36% 32%, #f0654f 0%, #e0332c 28%, #d51f32 55%, #9d1424 79%, #6d0d18 100%);
   box-shadow:
     inset -44px -32px 84px rgba(0, 0, 0, 0.55),
-    inset 16px 14px 58px rgba(255, 130, 95, 0.32),
-    0 0 130px rgba(216, 31, 38, 0.32);
+    inset 16px 14px 58px rgba(255, 130, 95, 0.3),
+    0 0 130px rgba(213, 31, 50, 0.32);
   overflow: hidden;
   animation: moonPulse 7s ease-in-out infinite alternate;
 }
@@ -929,10 +934,11 @@ ul, ol { list-style: none; }
 }
 
 .contact__figure {
+  /* lone silhouette beneath the gate, centred on the torii opening */
   position: absolute;
-  right: 8.5%;
+  left: calc(88% - min(22vw, 300px) - min(6.5vw, 95px));
   bottom: 13.5%;
-  width: min(16.5vw, 235px);
+  width: min(13vw, 190px);
   will-change: transform;
 }
 .contact__figure svg { width: 100%; height: auto; display: block; }
@@ -1057,40 +1063,36 @@ ul, ol { list-style: none; }
 }
 
 .contact__head {
-  margin-top: clamp(30px, 6.5vh, 76px);
-  text-align: center;
+  margin-top: clamp(44px, 10vh, 116px);
+  text-align: left;
 }
 
 .contact__title {
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: clamp(3.1rem, 10.2vw, 9.6rem);
-  line-height: 1;
+  font-size: clamp(3rem, 8.2vw, 7.8rem);
+  line-height: 1.04;
   letter-spacing: 0.015em;
   text-transform: uppercase;
-  color: #ece7df;
+  color: #e5e1df;
   text-shadow: 0 2px 34px rgba(0, 0, 0, 0.65);
 }
 .contact__lets,
 .contact__connect {
   display: inline-block;
   position: relative;
-  padding-bottom: 0.05em;
 }
-.contact__c { text-shadow: 0.042em 0.042em 0 rgba(255, 48, 56, 0.85), 0 2px 34px rgba(0, 0, 0, 0.65); }
-.contact__connect::after {
-  content: '';
-  position: absolute;
-  left: 1%;
-  right: 1%;
-  bottom: -0.015em;
-  height: 0.042em;
-  background: var(--red);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 950ms var(--ease) 380ms;
+.contact__char { display: inline-block; will-change: transform, opacity; }
+.contact__c { text-shadow: 0.042em 0.042em 0 rgba(213, 31, 50, 0.9), 0 2px 34px rgba(0, 0, 0, 0.65); }
+.contact__underscore {
+  color: var(--red);
+  display: inline-block;
+  animation: underscoreBlink 1.3s step-end infinite;
 }
-.contact__title.is-in .contact__connect::after { transform: scaleX(1); }
+@keyframes underscoreBlink {
+  0%, 54% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
 
 .contact__sub {
   font-family: var(--font-serif);
@@ -1138,14 +1140,15 @@ ul, ol { list-style: none; }
   backdrop-filter: blur(14px) saturate(1.1);
   -webkit-backdrop-filter: blur(14px) saturate(1.1);
   transform: rotate(var(--tilt, 0deg));
-  transition: transform 450ms var(--ease), border-color 350ms var(--ease), background 350ms var(--ease);
+  transition: transform 450ms var(--ease), border-color 350ms var(--ease), background 350ms var(--ease), box-shadow 450ms var(--ease);
   will-change: transform;
 }
 .ccard__link:hover,
 .ccard__link:focus-visible {
-  border-color: rgba(255, 48, 56, 0.55);
+  border-color: rgba(213, 31, 50, 0.55);
   background: linear-gradient(155deg, rgba(52, 48, 52, 0.58), rgba(12, 10, 12, 0.72));
-  transform: rotate(0deg) translateY(-6px);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.55), 0 0 28px rgba(213, 31, 50, 0.16), inset 0 0 24px rgba(213, 31, 50, 0.06);
+  transform: rotate(0deg) translateY(-6px) scale(1.015);
   outline: none;
 }
 .ccard__head {
@@ -1183,6 +1186,12 @@ ul, ol { list-style: none; }
   color: var(--red);
   margin-top: clamp(14px, 2.4vh, 24px);
   display: inline-flex;
+  transition: transform 400ms var(--ease), filter 400ms var(--ease);
+}
+.ccard__link:hover .ccard__icon,
+.ccard__link:focus-visible .ccard__icon {
+  transform: translateY(-3px) scale(1.08);
+  filter: drop-shadow(0 0 10px rgba(213, 31, 50, 0.55));
 }
 .ccard__icon svg { width: 30px; height: 30px; }
 .ccard__title {
@@ -1250,8 +1259,8 @@ ul, ol { list-style: none; }
   animation: dotPulse 2.4s ease-in-out infinite;
 }
 @keyframes dotPulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 48, 56, 0.5); }
-  50% { opacity: 0.65; box-shadow: 0 0 0 6px rgba(255, 48, 56, 0); }
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(213, 31, 50, 0.5); }
+  50% { opacity: 0.65; box-shadow: 0 0 0 6px rgba(213, 31, 50, 0); }
 }
 .contact__foot-marks {
   display: inline-flex;
@@ -1278,7 +1287,7 @@ ul, ol { list-style: none; }
   .contact__scene { height: 600px; bottom: auto; }
   .contact__moon { width: 74vw; right: 4%; top: 6%; }
   .contact__torii { top: auto; bottom: 15%; width: 60vw; right: 5%; }
-  .contact__figure { width: 30vw; right: 8%; bottom: 9%; }
+  .contact__figure { width: 26vw; left: calc(95% - 43vw); bottom: 9%; }
   .contact__rocks { height: 24%; }
   .contact__water { height: 18%; }
   .contact__shimmer { left: 62%; width: 130px; }
@@ -1495,7 +1504,7 @@ ul, ol { list-style: none; }
   .hero__veil { animation: none; }
   .ticker__track { animation: none; }
   .hero__scroll-dot::after { animation: none; opacity: 0.8; }
-  .contact__connect::after { transform: scaleX(1); transition: none; }
+  .contact__underscore { animation: none; opacity: 1; }
   .contact__orbit svg, .contact__topmark svg { animation: none; }
   .contact__shimmer { transform: translateX(-50%); }
   .hero__figure, .hero__kanji { transform: none; }

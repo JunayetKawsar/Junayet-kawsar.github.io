@@ -878,6 +878,110 @@
   }
 
   /* ---------------------------------------------------------
+     Contact staged entrance (GSAP + ScrollTrigger)
+     Stages: atmosphere -> moon mask reveal -> torii layered
+     reveal -> figure -> staggered title chars -> panels.
+     Falls back to fully visible static content when GSAP is
+     unavailable or reduced motion is preferred.
+     --------------------------------------------------------- */
+
+  function splitTitleChars() {
+    const lets = document.querySelector('.contact__lets');
+    const connect = document.querySelector('.contact__connect');
+    if (!lets || !connect) return false;
+
+    function build(el, firstCharClass) {
+      const text = el.textContent;
+      el.textContent = '';
+      const frag = document.createDocumentFragment();
+      Array.from(text).forEach((ch, i) => {
+        const s = document.createElement('span');
+        s.className = 'contact__char' + (firstCharClass && i === 0 ? ' contact__c' : '');
+        s.textContent = ch === ' ' ? ' ' : ch;
+        frag.appendChild(s);
+      });
+      el.appendChild(frag);
+    }
+
+    build(lets, false);
+    build(connect, true);
+    return document.querySelectorAll('.contact__char').length > 0;
+  }
+
+  function initContactStage() {
+    const section = document.getElementById('contact');
+    if (!section || reduceMotion || !window.gsap || !window.ScrollTrigger) return;
+
+    const gsap = window.gsap;
+    gsap.registerPlugin(window.ScrollTrigger);
+
+    const hasChars = splitTitleChars();
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'power3.out' },
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 78%',
+        toggleActions: 'play none none none',
+        once: true
+      },
+      onComplete() {
+        // hand transform ownership back to the pointer parallax
+        gsap.set('.contact__moon, .contact__torii, .contact__figure, .contact__rocks, .contact__orbit', {
+          clearProps: 'transform,opacity,clipPath'
+        });
+      }
+    });
+
+    // 1. background atmosphere
+    tl.from('.contact__smoke, .contact__stars, .contact__fog', { opacity: 0, duration: 1.4, stagger: 0.15 }, 0);
+    // 2. blood moon through a cinematic circular mask
+    tl.from('.contact__moon', {
+      clipPath: 'circle(0% at 50% 50%)',
+      duration: 1.8,
+      ease: 'power3.inOut'
+    }, 0.3);
+    tl.from('.contact__orbit', { opacity: 0, scale: 0.92, duration: 1.6 }, 0.6);
+    // 3. torii layered reveal, shoreline settles with it
+    tl.from('.contact__torii', {
+      opacity: 0,
+      y: 70,
+      clipPath: 'inset(0 0 100% 0)',
+      duration: 1.3
+    }, 0.8);
+    tl.from('.contact__rocks, .contact__water', { opacity: 0, y: 24, duration: 1 }, 1.0);
+    // lone silhouette steps in beneath the gate
+    tl.from('.contact__figure', { opacity: 0, y: 44, duration: 1 }, 1.5);
+    // 4. headline, staggered per character
+    if (hasChars) {
+      tl.from('.contact__char', {
+        y: 46,
+        opacity: 0,
+        rotateX: -35,
+        transformOrigin: '50% 100%',
+        duration: 0.7,
+        stagger: 0.045
+      }, 1.6);
+      tl.from('.contact__underscore', { opacity: 0, duration: 0.4 }, 2.35);
+    }
+    tl.from('.contact__sub, .contact__jp-line', { y: 22, opacity: 0, duration: 0.8, stagger: 0.12 }, 2.3);
+    // 5. contact panels rise with depth
+    tl.from('.ccard', {
+      y: 64,
+      opacity: 0,
+      rotateX: 10,
+      transformPerspective: 900,
+      duration: 0.9,
+      stagger: 0.13
+    }, 2.45);
+    tl.from('.contact__top, .contact__foot', { opacity: 0, y: 10, duration: 0.8, stagger: 0.1 }, 2.55);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => window.ScrollTrigger.refresh());
+    }
+  }
+
+  /* ---------------------------------------------------------
      Boot
      --------------------------------------------------------- */
 
@@ -889,6 +993,7 @@
     initTabs();
     initCopy();
     initContact();
+    initContactStage();
   }
 
   if (document.readyState === 'loading') {

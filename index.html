@@ -294,7 +294,7 @@
       <span class="contact__vert jp" lang="ja" aria-hidden="true">繋がりましょう</span>
 
       <div class="contact__inner">
-        <div class="contact__top reveal">
+        <div class="contact__top">
           <span class="contact__index"><b>03</b> / Contact</span>
           <span class="contact__topmark" aria-hidden="true">
             <svg viewBox="0 0 24 24" focusable="false"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="currentColor" /></svg>
@@ -303,16 +303,16 @@
         </div>
 
         <div class="contact__head">
-          <h2 class="contact__title reveal" id="contact-title" style="--d: 60ms">
-            <span class="contact__lets">Let&rsquo;s</span>
-            <span class="contact__connect"><span class="contact__c">C</span>onnect</span>
+          <h2 class="contact__title" id="contact-title" aria-label="Let's connect">
+            <span class="contact__lets" aria-hidden="true">Let&rsquo;s</span><br aria-hidden="true" />
+            <span class="contact__connect" aria-hidden="true"><span class="contact__c">C</span>onnect</span><span class="contact__underscore" aria-hidden="true">_</span>
           </h2>
-          <p class="contact__sub reveal" style="--d: 140ms">Have a project, collaboration, or just want to say hi?</p>
-          <p class="contact__jp-line jp reveal" lang="ja" style="--d: 200ms">また、いつか。 <span aria-hidden="true">—</span></p>
+          <p class="contact__sub">Have a project, collaboration, or just want to say hi?</p>
+          <p class="contact__jp-line jp" lang="ja">また、いつか。 <span aria-hidden="true">—</span></p>
         </div>
 
         <div class="contact__cards">
-          <article class="ccard reveal" style="--d: 120ms; --tilt: -2deg">
+          <article class="ccard" style="--tilt: -2deg">
             <a class="ccard__link" href="mailto:junayet.github.io@gmail.com" aria-label="Send an email to Junayet Kawsar">
               <span class="ccard__head">
                 <span class="ccard__no">01</span>
@@ -333,7 +333,7 @@
             </button>
           </article>
 
-          <article class="ccard reveal" style="--d: 200ms; --tilt: 1.6deg">
+          <article class="ccard" style="--tilt: 1.6deg">
             <a class="ccard__link ccard__link--tg" href="https://t.me/Junayet_Kawsar" target="_blank" rel="noopener noreferrer" aria-label="Message Junayet Kawsar on Telegram">
               <span class="ccard__head">
                 <span class="ccard__no">02</span>
@@ -351,7 +351,7 @@
             </a>
           </article>
 
-          <article class="ccard reveal" style="--d: 280ms; --tilt: -1.4deg">
+          <article class="ccard" style="--tilt: -1.4deg">
             <a class="ccard__link ccard__link--gh" href="https://github.com/JunayetKawsar" target="_blank" rel="noopener noreferrer" aria-label="Explore Junayet Kawsar&rsquo;s work on GitHub">
               <span class="ccard__head">
                 <span class="ccard__no">03</span>
@@ -369,7 +369,7 @@
           </article>
         </div>
 
-        <div class="contact__foot reveal" style="--d: 320ms">
+        <div class="contact__foot">
           <span class="contact__online"><span class="contact__dot" aria-hidden="true"></span>//Online</span>
           <span class="contact__foot-marks" aria-hidden="true">
             <span class="contact__star-s"></span><span class="contact__diamond"></span><span class="contact__star-s"></span>
@@ -386,6 +386,8 @@
     <a class="footer__top" href="#top">Back to top ↑</a>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="./script.js" defer></script>
 </body>
 </html>
