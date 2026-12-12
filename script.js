@@ -731,6 +731,153 @@
   }
 
   /* ---------------------------------------------------------
+     Contact scene: falling leaves, depth parallax, card tilt
+     --------------------------------------------------------- */
+
+  function initContact() {
+    const section = document.getElementById('contact');
+    if (!section) return;
+
+    /* --- falling red leaves (canvas, paused offscreen) --- */
+    const canvas = document.getElementById('contactLeaves');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, raf = 0, running = false, visible = false;
+      let leaves = [];
+
+      function leafPath(x) {
+        // simple 5-point maple-ish leaf silhouette, drawn at origin
+        x.beginPath();
+        const pts = [[0, -1], [0.28, -0.42], [0.85, -0.62], [0.62, -0.08], [1, 0.12], [0.52, 0.3], [0.62, 0.78], [0.22, 0.5], [0, 1], [-0.22, 0.5], [-0.62, 0.78], [-0.52, 0.3], [-1, 0.12], [-0.62, -0.08], [-0.85, -0.62], [-0.28, -0.42]];
+        pts.forEach((p, i) => (i === 0 ? x.moveTo(p[0], p[1]) : x.lineTo(p[0], p[1])));
+        x.closePath();
+      }
+
+      function spawn(initial) {
+        return {
+          x: Math.random() * W,
+          y: initial ? Math.random() * H : -24,
+          s: 5 + Math.random() * 9,
+          vy: 0.35 + Math.random() * 0.75,
+          sway: 18 + Math.random() * 34,
+          phase: Math.random() * Math.PI * 2,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.02,
+          alpha: 0.35 + Math.random() * 0.5
+        };
+      }
+
+      function resize() {
+        const r = section.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = r.width; H = r.height;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = clamp(Math.round(W / 55), 10, 28);
+        leaves = Array.from({ length: count }, () => spawn(true));
+        if (reduceMotion) drawFrame(0);
+      }
+
+      function drawFrame(t) {
+        ctx.clearRect(0, 0, W, H);
+        for (const l of leaves) {
+          const x = l.x + Math.sin(t * 0.001 + l.phase) * l.sway * 0.4;
+          ctx.save();
+          ctx.translate(x, l.y);
+          ctx.rotate(l.rot + Math.sin(t * 0.0013 + l.phase) * 0.6);
+          ctx.globalAlpha = l.alpha;
+          ctx.fillStyle = '#e0202a';
+          ctx.scale(l.s, l.s);
+          leafPath(ctx);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function tick(t) {
+        raf = 0;
+        if (!running) return;
+        for (const l of leaves) {
+          l.y += l.vy;
+          l.rot += l.vr;
+          if (l.y > H + 30) Object.assign(l, spawn(false));
+        }
+        drawFrame(t);
+        raf = requestAnimationFrame(tick);
+      }
+
+      function start() {
+        if (running || reduceMotion) return;
+        running = true;
+        raf = requestAnimationFrame(tick);
+      }
+      function stop() {
+        running = false;
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+      }
+
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          visible = entries[0].isIntersecting;
+          if (visible) start(); else stop();
+        }, { threshold: 0.05 }).observe(section);
+      } else if (!reduceMotion) {
+        start();
+      }
+    }
+
+    if (reduceMotion) return;
+
+    /* --- restrained depth parallax across scene layers --- */
+    const layers = Array.from(section.querySelectorAll('[data-depth]')).map((el) => ({
+      el,
+      depth: parseFloat(el.dataset.depth) || 0.4,
+      x: 0, y: 0
+    }));
+    let px = 0, py = 0, raf = 0, active = false;
+
+    section.addEventListener('pointermove', (e) => {
+      const r = section.getBoundingClientRect();
+      px = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      py = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      if (!raf) raf = requestAnimationFrame(tickParallax);
+    }, { passive: true });
+    section.addEventListener('pointerleave', () => { px = 0; py = 0; }, { passive: true });
+
+    function tickParallax() {
+      raf = 0;
+      let moving = false;
+      for (const l of layers) {
+        const tx = -px * 22 * l.depth;
+        const ty = -py * 12 * l.depth;
+        l.x += (tx - l.x) * 0.07;
+        l.y += (ty - l.y) * 0.07;
+        if (Math.abs(tx - l.x) > 0.05 || Math.abs(ty - l.y) > 0.05) moving = true;
+        l.el.style.transform = `translate3d(${l.x.toFixed(2)}px, ${l.y.toFixed(2)}px, 0)`;
+      }
+      active = moving;
+      if (moving) raf = requestAnimationFrame(tickParallax);
+    }
+
+    /* --- card pointer tilt (transform lives on the link) --- */
+    section.querySelectorAll('.ccard__link').forEach((card) => {
+      const tilt = getComputedStyle(card).getPropertyValue('--tilt').trim() || '0deg';
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-ny * 7).toFixed(2)}deg) rotateY(${(nx * 9).toFixed(2)}deg) rotate(${tilt}) translateY(-6px)`;
+      }, { passive: true });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+  }
+
+  /* ---------------------------------------------------------
      Boot
      --------------------------------------------------------- */
 
@@ -741,6 +888,7 @@
     initReveals();
     initTabs();
     initCopy();
+    initContact();
   }
 
   if (document.readyState === 'loading') {

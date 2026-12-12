@@ -15,7 +15,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Dela+Gothic+One&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Dela+Gothic+One&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -219,23 +219,162 @@
       </div>
     </section>
 
-    <section class="contact shell" id="contact" aria-labelledby="contact-title">
-      <div class="contact__kicker reveal"><span class="sec-index">03</span> Contact <span class="jp contact__jp" lang="ja" aria-hidden="true">連絡先</span></div>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <!-- Layered scene: every element animates independently -->
+      <div class="contact__scene" data-contact-scene aria-hidden="true">
+        <div class="contact__smoke contact__smoke--a"></div>
+        <div class="contact__smoke contact__smoke--b"></div>
+        <div class="contact__stars"></div>
 
-      <h2 class="contact__title reveal" id="contact-title" style="--d: 60ms">
-        Let&rsquo;s build<br />something <em>light.</em>
-      </h2>
+        <div class="contact__moon" data-depth="0.35">
+          <span class="contact__moon-core"></span>
+        </div>
 
-      <div class="contact__row reveal" style="--d: 120ms">
-        <a class="contact__mail" href="mailto:junayet.github.io@gmail.com">junayet.github.io@gmail.com</a>
-        <div class="contact__actions">
-          <a class="btn btn--fill" href="https://t.me/Junayet_Kawsar" target="_blank" rel="noopener noreferrer">
-            <span>Message on Telegram</span>
-            <span class="arr" aria-hidden="true">↗</span>
-          </a>
-          <button class="btn btn--wire" type="button" data-copy="junayet.github.io@gmail.com" data-default-label="Copy email">
-            <span class="btn__label">Copy email</span>
-          </button>
+        <div class="contact__orbit" data-depth="0.2">
+          <svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMid meet" focusable="false">
+            <g fill="none" stroke="rgba(244,244,244,0.14)" stroke-width="1">
+              <circle cx="450" cy="450" r="300" />
+              <circle cx="450" cy="450" r="326" stroke-dasharray="1 12" />
+              <ellipse cx="450" cy="450" rx="420" ry="120" transform="rotate(-18 450 450)" />
+              <ellipse cx="450" cy="450" rx="250" ry="380" transform="rotate(24 450 450)" stroke-dasharray="2 14" />
+            </g>
+            <g fill="rgba(244,244,244,0.7)">
+              <circle cx="450" cy="124" r="2.4" />
+              <circle cx="742" cy="512" r="1.8" />
+              <circle cx="176" cy="610" r="1.6" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="contact__torii" data-depth="0.55" aria-hidden="true">
+          <svg viewBox="0 0 560 620" preserveAspectRatio="xMidYMid meet" focusable="false">
+            <g fill="#030303">
+              <path d="M14 58 Q280 4 546 52 L534 104 Q280 46 26 110 Z" />
+              <rect x="56" y="122" width="448" height="30" />
+              <rect x="266" y="104" width="28" height="58" />
+              <path d="M108 146 L142 146 L152 584 L120 584 Z" />
+              <path d="M418 146 L452 146 L440 584 L408 584 Z" />
+              <rect x="74" y="212" width="412" height="16" />
+              <path d="M102 584 L458 584 L470 616 L90 616 Z" />
+            </g>
+            <path d="M452 146 L440 584" stroke="rgba(255,255,255,0.07)" stroke-width="3" fill="none" />
+          </svg>
+        </div>
+
+        <svg class="contact__rocks" data-depth="0.7" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" focusable="false" aria-hidden="true">
+          <path d="M0 300 L0 132 L140 92 L260 126 L400 72 L540 114 L680 84 L820 122 L960 90 L1100 126 L1240 94 L1360 124 L1440 102 L1440 300 Z" fill="#161618" stroke="rgba(226,226,230,0.07)" stroke-width="2" />
+          <path d="M0 300 L0 196 L170 158 L340 198 L520 152 L710 196 L900 158 L1090 200 L1280 162 L1440 198 L1440 300 Z" fill="#0a0a0b" stroke="rgba(226,226,230,0.05)" stroke-width="2" />
+          <path d="M1040 196 L1160 130 L1290 168 L1370 146 L1440 172 L1440 300 L1000 300 Z" fill="#040404" />
+        </svg>
+
+        <div class="contact__figure" data-depth="0.8" aria-hidden="true">
+          <svg viewBox="0 0 280 320" preserveAspectRatio="xMidYMax meet" focusable="false">
+            <ellipse cx="140" cy="298" rx="76" ry="11" fill="#000" opacity="0.65" />
+            <path d="M140 12 C158 18 170 34 172 58 C176 88 186 116 194 146 L210 292 L70 292 L86 146 C94 116 104 88 108 58 C110 34 122 18 140 12 Z" fill="#030303" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+            <path d="M140 38 C151 48 153 64 140 80 C127 64 129 48 140 38 Z" fill="#161616" />
+            <path d="M96 128 L74 196 L86 202 L104 140 Z" fill="#030303" />
+            <path d="M172 104 L200 138 L190 154 L160 122 Z" fill="#030303" />
+            <polygon points="190,142 276,238 269,246 181,155" fill="#242424" />
+            <polygon points="190,142 276,238 272,242 184,149" fill="rgba(210,210,210,0.4)" />
+            <polygon points="98,152 56,236 65,240 104,160" fill="#050505" />
+            <path d="M100 140 L84 288" stroke="rgba(255,255,255,0.05)" stroke-width="3" fill="none" />
+          </svg>
+        </div>
+
+        <div class="contact__water" data-depth="0.45">
+          <span class="contact__shimmer"></span>
+        </div>
+
+        <div class="contact__fog contact__fog--a"></div>
+        <div class="contact__fog contact__fog--b"></div>
+
+        <canvas class="contact__leaves" id="contactLeaves"></canvas>
+      </div>
+
+      <span class="contact__vert jp" lang="ja" aria-hidden="true">繋がりましょう</span>
+
+      <div class="contact__inner">
+        <div class="contact__top reveal">
+          <span class="contact__index"><b>03</b> / Contact</span>
+          <span class="contact__topmark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="currentColor" /></svg>
+          </span>
+          <span class="contact__coords">23.8103&deg; N&nbsp;&nbsp;/&nbsp;&nbsp;90.4125&deg; E</span>
+        </div>
+
+        <div class="contact__head">
+          <h2 class="contact__title reveal" id="contact-title" style="--d: 60ms">
+            <span class="contact__lets">Let&rsquo;s</span>
+            <span class="contact__connect"><span class="contact__c">C</span>onnect</span>
+          </h2>
+          <p class="contact__sub reveal" style="--d: 140ms">Have a project, collaboration, or just want to say hi?</p>
+          <p class="contact__jp-line jp reveal" lang="ja" style="--d: 200ms">また、いつか。 <span aria-hidden="true">—</span></p>
+        </div>
+
+        <div class="contact__cards">
+          <article class="ccard reveal" style="--d: 120ms; --tilt: -2deg">
+            <a class="ccard__link" href="mailto:junayet.github.io@gmail.com" aria-label="Send an email to Junayet Kawsar">
+              <span class="ccard__head">
+                <span class="ccard__no">01</span>
+                <span class="ccard__label">Email</span>
+                <span class="ccard__arrow" aria-hidden="true">↗</span>
+              </span>
+              <span class="ccard__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </span>
+              <span class="ccard__title">Send me a message.</span>
+              <span class="ccard__sub">junayet.github.io@gmail.com</span>
+            </a>
+            <button class="ccard__copy" type="button" data-copy="junayet.github.io@gmail.com" data-default-label="Copy">
+              <span class="btn__label">Copy</span>
+            </button>
+          </article>
+
+          <article class="ccard reveal" style="--d: 200ms; --tilt: 1.6deg">
+            <a class="ccard__link ccard__link--tg" href="https://t.me/Junayet_Kawsar" target="_blank" rel="noopener noreferrer" aria-label="Message Junayet Kawsar on Telegram">
+              <span class="ccard__head">
+                <span class="ccard__no">02</span>
+                <span class="ccard__label">Telegram</span>
+                <span class="ccard__arrow" aria-hidden="true">↗</span>
+              </span>
+              <span class="ccard__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </span>
+              <span class="ccard__title">Let&rsquo;s talk there.</span>
+              <span class="ccard__sub">@Junayet_Kawsar</span>
+            </a>
+          </article>
+
+          <article class="ccard reveal" style="--d: 280ms; --tilt: -1.4deg">
+            <a class="ccard__link ccard__link--gh" href="https://github.com/JunayetKawsar" target="_blank" rel="noopener noreferrer" aria-label="Explore Junayet Kawsar&rsquo;s work on GitHub">
+              <span class="ccard__head">
+                <span class="ccard__no">03</span>
+                <span class="ccard__label">GitHub</span>
+                <span class="ccard__arrow" aria-hidden="true">↗</span>
+              </span>
+              <span class="ccard__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+              </span>
+              <span class="ccard__title">Explore my work.</span>
+              <span class="ccard__sub">@JunayetKawsar</span>
+            </a>
+          </article>
+        </div>
+
+        <div class="contact__foot reveal" style="--d: 320ms">
+          <span class="contact__online"><span class="contact__dot" aria-hidden="true"></span>//Online</span>
+          <span class="contact__foot-marks" aria-hidden="true">
+            <span class="contact__star-s"></span><span class="contact__diamond"></span><span class="contact__star-s"></span>
+          </span>
+          <span class="contact__stay">Stay in touch —</span>
         </div>
       </div>
     </section>
