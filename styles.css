@@ -14,12 +14,13 @@
   --cherry-3: #FF3038;
   --line: rgba(255, 48, 56, 0.25);
   --edge: rgba(255, 48, 56, 0.92);
-  --font-d: 'Anton', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --font-d: 'Orbitron', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --font-jp: 'Dela Gothic One', 'Noto Sans JP', sans-serif;
   --font-b: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   --font-g: 'Space Grotesk', 'Inter', sans-serif;
   --font-m: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
-  --fs-hero: clamp(3.4rem, 8.2vw, 7.25rem);
-  --fs-name: clamp(1.55rem, 3.6vw, 2.9rem);
+  --fs-hero: clamp(2.5rem, 6vw, 5.5rem);
+  --fs-name: clamp(1.05rem, 2.4vw, 1.9rem);
   --fs-h2: clamp(2.6rem, 6vw, 5.25rem);
   --fs-h3: clamp(1.7rem, 3.4vw, 2.9rem);
   --fs-body: clamp(1rem, 1.2vw, 1.13rem);
@@ -140,8 +141,8 @@ button:focus-visible {
   color: var(--ink);
   text-decoration: none;
   font-family: var(--font-d);
-  font-weight: 400;
-  font-size: 1.15rem;
+  font-weight: 800;
+  font-size: 0.98rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -336,7 +337,7 @@ button:focus-visible {
 .hero__name {
   font-family: var(--font-d);
   font-size: var(--fs-name);
-  font-weight: 400;
+  font-weight: 800;
   line-height: 0.95;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -352,7 +353,7 @@ button:focus-visible {
 .hero__title {
   font-family: var(--font-d);
   font-size: var(--fs-hero);
-  font-weight: 400;
+  font-weight: 900;
   line-height: 0.88;
   letter-spacing: 0.005em;
   text-transform: uppercase;
@@ -362,7 +363,7 @@ button:focus-visible {
 .title {
   font-family: var(--font-d);
   font-size: var(--fs-hero);
-  font-weight: 400;
+  font-weight: 900;
   line-height: 0.88;
   letter-spacing: 0.005em;
   margin-bottom: 26px;
@@ -833,7 +834,7 @@ button:focus-visible {
 .sec-head h2 {
   font-family: var(--font-d);
   font-size: var(--fs-h2);
-  font-weight: 400;
+  font-weight: 900;
   line-height: 0.92;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -919,7 +920,7 @@ button:focus-visible {
 .panel h3 {
   font-family: var(--font-d);
   font-size: var(--fs-h3);
-  font-weight: 400;
+  font-weight: 800;
   line-height: 1;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -1035,8 +1036,8 @@ button:focus-visible {
 
 .ch__name {
   font-family: var(--font-d);
-  font-weight: 400;
-  font-size: 1.15rem;
+  font-weight: 800;
+  font-size: 1rem;
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
@@ -1074,8 +1075,8 @@ button:focus-visible {
 
 .contact__title {
   font-family: var(--font-d);
-  font-size: clamp(2.9rem, 8vw, 7rem);
-  font-weight: 400;
+  font-size: clamp(2.2rem, 6.4vw, 5.6rem);
+  font-weight: 900;
   line-height: 0.9;
   letter-spacing: 0.005em;
   text-transform: uppercase;
@@ -1212,12 +1213,12 @@ button:focus-visible {
 
   .title,
   .hero__title {
-    font-size: clamp(3rem, 13.5vw, 4.6rem);
+    font-size: clamp(2.05rem, 10.2vw, 3.4rem);
     margin-bottom: 22px;
   }
 
   .hero__name {
-    font-size: clamp(1.7rem, 7.5vw, 2.4rem);
+    font-size: clamp(1.15rem, 5.4vw, 1.7rem);
   }
 
   .chips {
@@ -1408,3 +1409,16 @@ html { color-scheme: dark; }
 
 .copy .btn--fill { background: #101010; color: #FF3038; border-color: #101010; }
 .copy .chip--cherry { background: transparent; color: #101010; border-color: #101010; }
+
+/* ---------- Bilingual typography (Orbitron + Dela Gothic One) ---------- */
+
+.jp { font-family: var(--font-jp); font-weight: 400; }
+
+.hero__jp {
+  font-size: clamp(0.85rem, 2vw, 1.15rem);
+  letter-spacing: 0.14em;
+  color: #101010;
+  margin-bottom: 16px;
+}
+
+.contact__kicker .jp { color: #FF3038; margin-left: 8px; font-size: 0.78rem; }
