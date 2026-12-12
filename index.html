@@ -3,226 +3,174 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101010" />
-  <meta name="description" content="Junayet Kawsar — vibe coder and cyber-security major. Wiz and Cisco certified, building an ultra-light Linux OS for gaming on potato PCs." />
-  <meta property="og:title" content="Junayet Kawsar — Vibe Coder & Cyber-Security" />
-  <meta property="og:description" content="Security-minded builds, fast prototyping, and an ultra-light Linux gaming OS." />
+  <meta name="theme-color" content="#080808" />
+  <meta name="description" content="Junayet Kawsar — cybersecurity enthusiast, developer and open-source explorer. Design without boundaries." />
+  <meta property="og:title" content="Junayet Kawsar — Design Without Boundaries" />
+  <meta property="og:description" content="A creative developer exploring the intersection of technology, art and ideas." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="./assets/portrait.jpg" />
-  <title>Junayet Kawsar — Vibe Coder &amp; Cyber-Security</title>
+  <meta property="og:image" content="./assets/veil-figure.webp" />
+  <title>Junayet Kawsar — Design Without Boundaries</title>
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z' fill='%23FF3038'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Dela+Gothic+One&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Dela+Gothic+One&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <div class="grid-bg" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
   <div class="progress" id="progress" aria-hidden="true"></div>
 
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="shell topbar__in">
-      <a class="brand" href="#top">
-        <svg class="brand__star" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" />
-        </svg>
-        <span>J/K</span>
-        <span class="brand__tag">JunayetKawsar</span>
+      <a class="brand" href="#top" aria-label="J/K — Junayet Kawsar, home">
+        <span class="brand__mark">J<span class="brand__slash" aria-hidden="true">/</span>K</span>
       </a>
-
-      <div class="hud" aria-hidden="true">
-        <span class="hud__dot"></span>
-        <span>Open for work</span>
-        <span class="hud__sep">/</span>
-        <span id="clock">--:--:--</span>
-        <span class="hud__sep">/</span>
-        <span id="coords">X0000 Y0000</span>
-      </div>
-
+      <span class="topbar__rule" aria-hidden="true"></span>
       <nav class="nav" aria-label="Primary">
-        <a href="#dossier"><span class="nav__num">01</span><span class="nav__txt">Dossier</span></a>
-        <a href="#contact"><span class="nav__num">02</span><span class="nav__txt">Contact</span></a>
+        <a href="#dossier">About</a>
+        <a href="#work">Projects</a>
+        <a href="#contact">Contact</a>
       </nav>
+      <span class="topbar__plus" aria-hidden="true">+</span>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero shell" aria-label="Introduction">
-      <div class="stage">
-        <span class="tick tick--tl" aria-hidden="true">+</span>
-        <span class="tick tick--tr" aria-hidden="true">+</span>
-        <span class="tick tick--bl" aria-hidden="true">+</span>
-        <span class="tick tick--br" aria-hidden="true">+</span>
+  <main id="main">
+    <section class="hero" id="top" aria-label="Introduction">
+      <div class="hero__stage" data-parallax-scene>
+        <div class="hero__band" aria-hidden="true"></div>
 
-        <div class="copy">
-          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Portfolio — 2026 / Dhaka, BD</p>
-
-          <ul class="chips" aria-label="Roles and certifications">
-            <li class="chip chip--cherry">Vibe coder</li>
-            <li class="chip">Cyber-security</li>
-            <li class="chip">Wiz certified</li>
-            <li class="chip">Cisco ethical hacking</li>
-          </ul>
-
-          <h1 class="hero__name">
-            JUNAYET<span class="hero__name-split"> </span>KAWSAR
-          </h1>
-          <p class="hero__jp jp" lang="ja" aria-hidden="true">ジュナイェト・カウサル</p>
-
-          <h2 class="hero__title">
-            <span class="title__mask title__word title__word--cherry" style="--d: 60ms">BUILDING.</span>
-            <span class="title__mask title__word title__word--cherry" style="--d: 180ms">BREAKING.</span>
-            <span class="title__mask title__word title__word--cherry" style="--d: 240ms">SECURING.</span>
-          </h2>
-
-          <p class="sub">
-            Cybersecurity enthusiast, developer and open-source explorer interested in building digital systems and
-            understanding how they work.
-          </p>
-
-          <div class="barcode" aria-hidden="true"><span class="barcode__code">JK—2026—BD</span></div>
-
-          <div class="cta">
-            <a class="btn btn--fill" href="#dossier">
-              <span>Open dossier</span>
-              <span class="arr" aria-hidden="true">↘</span>
-            </a>
-            <button class="btn btn--wire" type="button" data-copy="junayet.github.io@gmail.com" data-default-label="Copy email">
-              <span class="btn__label">Copy email</span>
-            </button>
-          </div>
-
-          <div class="copy__meta" aria-hidden="true">
-            <span>01 — HERO</span>
-            <span>VANILLA / STATIC / FAST</span>
-          </div>
-        </div>
-
-        <div class="visual" aria-hidden="true">
-          <canvas id="bloom"></canvas>
-
-          <svg class="visual__fan" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice">
-            <g fill="none" stroke="#101010">
-              <path d="M432 380 Q670 466 864 380" stroke-width="1.6" opacity="0.55" />
-              <path d="M432 380 Q642 613 905 551" stroke-width="0.9" opacity="0.28" />
-              <path d="M432 380 Q529 615 749 624" stroke-width="0.9" opacity="0.28" />
-              <path d="M432 380 Q447 614 615 721" stroke-width="0.9" opacity="0.28" />
-              <path d="M432 380 Q401 674 513 893" stroke-width="0.9" opacity="0.28" />
-              <path d="M432 380 Q338 684 347 946" stroke-width="0.9" opacity="0.28" />
-              <path d="M432 380 Q283 587 241 793" stroke-width="1.6" opacity="0.55" />
-              <path d="M432 380 Q221 451 135 618" stroke-width="0.9" opacity="0.28" />
-              <path d="M432 380 Q135 320 -32 521" stroke-width="0.9" opacity="0.28" />
-              <path d="M432 380 Q179 234 -29 380" stroke-width="0.9" opacity="0.28" />
-              <path d="M432 380 Q293 188 91 186" stroke-width="0.9" opacity="0.28" />
-              <path d="M432 380 Q297 173 109 88" stroke-width="0.9" opacity="0.28" />
-              <path d="M432 380 Q319 185 180 64" stroke-width="1.6" opacity="0.55" />
-              <path d="M432 380 Q438 138 358 -45" stroke-width="0.9" opacity="0.28" />
-              <path d="M432 380 Q578 92 495 -167" stroke-width="0.9" opacity="0.28" />
-              <path d="M432 380 Q701 183 661 -101" stroke-width="0.9" opacity="0.28" />
-              <path d="M432 380 Q728 347 811 102" stroke-width="0.9" opacity="0.28" />
-              <path d="M432 380 Q664 402 798 255" stroke-width="0.9" opacity="0.28" />
+        <div class="hero__orbits" aria-hidden="true">
+          <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid meet" focusable="false">
+            <g fill="none" stroke="rgba(244,244,244,0.13)" stroke-width="1">
+              <circle cx="400" cy="400" r="330" />
+              <circle cx="400" cy="400" r="356" stroke-dasharray="1 10" />
+              <ellipse cx="400" cy="400" rx="386" ry="150" transform="rotate(-16 400 400)" />
+              <path d="M400 20 L400 780" stroke-dasharray="2 16" />
             </g>
           </svg>
-
-          <svg class="visual__orbit" viewBox="0 0 500 500">
-            <g fill="none" stroke="rgba(16,16,16,0.45)" stroke-width="1">
-              <ellipse cx="250" cy="250" rx="240" ry="92" transform="rotate(-14 250 250)" />
-              <ellipse cx="250" cy="250" rx="200" ry="150" transform="rotate(32 250 250)" stroke-dasharray="2 7" />
-              <circle cx="250" cy="250" r="150" stroke-dasharray="20 12" opacity="0.75" />
-            </g>
-          </svg>
-
-          <div class="visual__dots" data-depth="-14"></div>
-          <svg class="visual__star" data-depth="18" viewBox="0 0 24 24">
-            <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="#FF3038" />
-          </svg>
-
-          <span class="visual__label">Vector bloom / 001</span>
-
-          <svg class="stamp" viewBox="0 0 120 120">
-            <defs>
-              <path id="stampPath" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" />
-            </defs>
-            <text class="stamp__text">
-              <textPath href="#stampPath" startOffset="0">CYBER-SECURITY · VIBE CODER · LIGHT LINUX OS · </textPath>
-            </text>
-            <path d="M60 47l3.6 9.4 9.4 3.6-9.4 3.6L60 73l-3.6-9.4L47 60l9.4-3.6z" fill="#101010" />
-          </svg>
-
-          <div class="visual__caption">
-            <span id="sys-readout">SYS // SEC-NODE-18</span>
-            <span>LINUX // CYBER</span>
-          </div>
         </div>
+
+        <figure class="hero__figure" data-parallax="0.6">
+          <canvas class="hero__halo" id="halo" aria-hidden="true"></canvas>
+          <img class="hero__veil" src="./assets/veil-figure.webp" alt="A figure draped in a long white veil, face barely visible through the silk, in a dark studio" fetchpriority="high" decoding="async" width="1187" height="1536" />
+          <span class="hero__glow" aria-hidden="true"></span>
+        </figure>
+
+        <div class="hero__kanji" data-parallax="0.3">
+          <span class="hero__kanji-big jp" lang="ja" aria-hidden="true">異端</span>
+          <span class="hero__kanji-vert jp" lang="ja" aria-hidden="true">美は、常に異端である</span>
+        </div>
+
+        <span class="hero__plus" aria-hidden="true">+</span>
       </div>
 
-      <div class="hero__meta">
-        <span>23.8103° N / 90.4125° E — UTC+06</span>
-        <span class="hero__scroll">Scroll <span class="hero__scroll-line" aria-hidden="true"></span></span>
+      <div class="hero__copy">
+        <p class="hero__kicker"><span>01</span> / Portfolio</p>
+
+        <h1 class="hero__headline">
+          <span class="hero__word">Design</span>
+          <span class="hero__word">Without</span>
+          <span class="hero__word">Boundaries<span class="hero__dot">.</span></span>
+        </h1>
+
+        <p class="hero__jp jp" lang="ja">境界のないデザイン</p>
+
+        <p class="hero__tagline"><span class="hero__tagline-rule" aria-hidden="true"></span>Ethnocentric × Japanese Typography</p>
+
+        <p class="hero__lede">
+          A creative developer exploring the intersection of technology,
+          art and ideas — with a cyber-security mindset.
+        </p>
+
+        <a class="hero__cta" href="#work">
+          <span>Explore works</span>
+          <span class="hero__cta-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="hero__foot shell">
+        <span class="hero__pager"><b>01</b> / 03</span>
+        <span class="hero__foot-rule" aria-hidden="true"></span>
+        <a class="hero__scroll" href="#work">
+          <span class="hero__scroll-dot" aria-hidden="true"></span>
+          Scroll
+        </a>
       </div>
     </section>
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
         <div class="ticker__group">
-          <span class="ticker__item">Vibe coder</span><span class="ticker__star">✦</span>
-          <span class="ticker__item">Cyber-security major</span><span class="ticker__star">✦</span>
-          <span class="ticker__item">Wiz bug bounty certified</span><span class="ticker__star">✦</span>
-          <span class="ticker__item">Cisco ethical hacking</span><span class="ticker__star">✦</span>
-          <span class="ticker__item">Ultra-light Linux OS</span><span class="ticker__star">✦</span>
-          <span class="ticker__item">Potato PC gaming</span><span class="ticker__star">✦</span>
-          <span class="ticker__item">Dhaka, Bangladesh</span><span class="ticker__star">✦</span>
+          <span class="ticker__item">Vibe coder</span><span class="ticker__star">✳</span>
+          <span class="ticker__item">Cyber-security major</span><span class="ticker__star">✳</span>
+          <span class="ticker__item">Wiz bug bounty certified</span><span class="ticker__star">✳</span>
+          <span class="ticker__item">Cisco ethical hacking</span><span class="ticker__star">✳</span>
+          <span class="ticker__item">Ultra-light Linux OS</span><span class="ticker__star">✳</span>
+          <span class="ticker__item">Dhaka, Bangladesh</span><span class="ticker__star">✳</span>
         </div>
         <div class="ticker__group">
-          <span class="ticker__item">Vibe coder</span><span class="ticker__star">✦</span>
-          <span class="ticker__item">Cyber-security major</span><span class="ticker__star">✦</span>
-          <span class="ticker__item">Wiz bug bounty certified</span><span class="ticker__star">✦</span>
-          <span class="ticker__item">Cisco ethical hacking</span><span class="ticker__star">✦</span>
-          <span class="ticker__item">Ultra-light Linux OS</span><span class="ticker__star">✦</span>
-          <span class="ticker__item">Potato PC gaming</span><span class="ticker__star">✦</span>
-          <span class="ticker__item">Dhaka, Bangladesh</span><span class="ticker__star">✦</span>
+          <span class="ticker__item">Vibe coder</span><span class="ticker__star">✳</span>
+          <span class="ticker__item">Cyber-security major</span><span class="ticker__star">✳</span>
+          <span class="ticker__item">Wiz bug bounty certified</span><span class="ticker__star">✳</span>
+          <span class="ticker__item">Cisco ethical hacking</span><span class="ticker__star">✳</span>
+          <span class="ticker__item">Ultra-light Linux OS</span><span class="ticker__star">✳</span>
+          <span class="ticker__item">Dhaka, Bangladesh</span><span class="ticker__star">✳</span>
         </div>
       </div>
     </div>
 
-    <section class="banner shell" aria-label="Workspace portrait">
-      <figure class="frame reveal">
-        <span class="tick tick--tl" aria-hidden="true">+</span>
-        <span class="tick tick--tr" aria-hidden="true">+</span>
-        <span class="tick tick--bl" aria-hidden="true">+</span>
-        <span class="tick tick--br" aria-hidden="true">+</span>
+    <section class="works shell" id="work" aria-labelledby="works-title">
+      <header class="sec-head reveal">
+        <span class="sec-index">02</span>
+        <h2 class="sec-title" id="works-title">Works</h2>
+        <span class="sec-note">Selected / 2026</span>
+      </header>
 
-        <div class="frame__media">
-          <img src="./assets/portrait.jpg" alt="Junayet Kawsar at his desk, surrounded by books and a laptop" loading="lazy" decoding="async" />
-          <div class="frame__tint"></div>
-          <div class="frame__halftone"></div>
-          <span class="frame__tag">Hover to decode</span>
+      <figure class="plate reveal" data-reveal>
+        <div class="plate__media">
+          <img class="plate__img" src="./assets/portrait.jpg" alt="Junayet Kawsar at his desk, surrounded by books and a laptop" loading="lazy" decoding="async" />
+          <span class="plate__layer plate__layer--a" data-layer="1" aria-hidden="true"></span>
+          <span class="plate__layer plate__layer--b" data-layer="2" aria-hidden="true"></span>
+          <span class="plate__grain" data-layer="3" aria-hidden="true"></span>
+          <span class="plate__scan" aria-hidden="true"></span>
         </div>
-
-        <figcaption class="frame__bar">
-          <span>Operator // Workspace_log</span>
-          <span>2026 · Dhaka, BD</span>
+        <figcaption class="plate__bar">
+          <span class="plate__title">Workspace — Operator Log</span>
+          <span class="plate__meta">2038 × 1358 / Dhaka, BD</span>
         </figcaption>
       </figure>
+
+      <ul class="works__facts">
+        <li class="reveal" style="--d: 80ms"><span class="works__k">Focus</span><span class="works__v">Security-minded build</span></li>
+        <li class="reveal" style="--d: 140ms"><span class="works__k">Stack</span><span class="works__v">Vanilla · Linux · Web</span></li>
+        <li class="reveal" style="--d: 200ms"><span class="works__k">Base</span><span class="works__v">Dhaka, Bangladesh</span></li>
+      </ul>
     </section>
 
-    <section class="dossier shell" id="dossier">
+    <section class="dossier shell" id="dossier" aria-labelledby="dossier-title">
       <header class="sec-head reveal">
         <span class="sec-index">01</span>
-        <h2>dossier</h2>
-        <span class="sec-note">Security-minded // Build-first</span>
+        <h2 class="sec-title" id="dossier-title">Dossier</h2>
+        <span class="sec-note">Security-minded / Build-first</span>
       </header>
+
+      <ul class="roles" aria-label="Roles and certifications">
+        <li class="role">Vibe coder</li>
+        <li class="role">Cyber-security</li>
+        <li class="role">Wiz certified</li>
+        <li class="role">Cisco ethical hacking</li>
+      </ul>
 
       <div class="dossier__grid">
         <div class="dossier__main reveal" style="--d: 60ms">
           <div class="tabs" role="tablist" aria-label="Profile information">
-            <button class="tab" role="tab" id="tab-bio" aria-selected="true" aria-controls="panel-bio" data-tab="bio" tabindex="0">01 // Bio</button>
-            <button class="tab" role="tab" id="tab-project" aria-selected="false" aria-controls="panel-project" data-tab="project" tabindex="-1">02 // OS Project</button>
-            <button class="tab" role="tab" id="tab-certs" aria-selected="false" aria-controls="panel-certs" data-tab="certs" tabindex="-1">03 // Certs</button>
+            <button class="tab" role="tab" id="tab-bio" aria-selected="true" aria-controls="panel-bio" data-tab="bio" tabindex="0">01 — Bio</button>
+            <button class="tab" role="tab" id="tab-project" aria-selected="false" aria-controls="panel-project" data-tab="project" tabindex="-1">02 — OS Project</button>
+            <button class="tab" role="tab" id="tab-certs" aria-selected="false" aria-controls="panel-certs" data-tab="certs" tabindex="-1">03 — Certs</button>
           </div>
 
           <div class="panel is-active" id="panel-bio" role="tabpanel" aria-labelledby="tab-bio" tabindex="0">
@@ -248,20 +196,20 @@
         <aside class="channels reveal" aria-label="Direct links" style="--d: 140ms">
           <div class="channels__head">
             <span>Channels</span>
-            <span>[JunayetKawsar]</span>
+            <span class="channels__handle">JunayetKawsar</span>
           </div>
 
           <a class="ch" href="https://github.com/JunayetKawsar" target="_blank" rel="noopener noreferrer">
             <span class="ch__name">GitHub</span>
-            <span class="ch__val">JunayetKawsar ↗</span>
+            <span class="ch__val">JunayetKawsar <span aria-hidden="true">↗</span></span>
           </a>
           <a class="ch" href="https://t.me/Junayet_Kawsar" target="_blank" rel="noopener noreferrer">
             <span class="ch__name">Telegram</span>
-            <span class="ch__val">@Junayet_Kawsar ↗</span>
+            <span class="ch__val">@Junayet_Kawsar <span aria-hidden="true">↗</span></span>
           </a>
           <a class="ch" href="https://www.facebook.com/share/1MFYoaH6rC/" target="_blank" rel="noopener noreferrer">
             <span class="ch__name">Facebook</span>
-            <span class="ch__val">Profile ↗</span>
+            <span class="ch__val">Profile <span aria-hidden="true">↗</span></span>
           </a>
           <button class="ch" type="button" data-copy="junayet.github.io@gmail.com" data-default-label="junayet.github.io@gmail.com">
             <span class="ch__name">Gmail</span>
@@ -271,9 +219,12 @@
       </div>
     </section>
 
-    <section class="contact shell" id="contact">
-      <div class="contact__kicker reveal"><span class="sec-index">02</span> Contact <span class="jp" lang="ja" aria-hidden="true">連絡先</span></div>
-      <h2 class="contact__title reveal" style="--d: 60ms">let&rsquo;s build<br />something <em>light.</em><span class="contact__bigarrow" aria-hidden="true">↗</span></h2>
+    <section class="contact shell" id="contact" aria-labelledby="contact-title">
+      <div class="contact__kicker reveal"><span class="sec-index">03</span> Contact <span class="jp contact__jp" lang="ja" aria-hidden="true">連絡先</span></div>
+
+      <h2 class="contact__title reveal" id="contact-title" style="--d: 60ms">
+        Let&rsquo;s build<br />something <em>light.</em>
+      </h2>
 
       <div class="contact__row reveal" style="--d: 120ms">
         <a class="contact__mail" href="mailto:junayet.github.io@gmail.com">junayet.github.io@gmail.com</a>
@@ -291,11 +242,11 @@
   </main>
 
   <footer class="footer shell">
-    <span>© 2026 Junayet Kawsar (JunayetKawsar)</span>
-    <span>Vanilla HTML · CSS · JS — no trackers</span>
+    <span>© 2026 Junayet Kawsar</span>
+    <span class="footer__mid">Vanilla HTML · CSS · JS — no trackers</span>
     <a class="footer__top" href="#top">Back to top ↑</a>
   </footer>
 
-  <script src="./script.js"></script>
+  <script src="./script.js" defer></script>
 </body>
 </html>
