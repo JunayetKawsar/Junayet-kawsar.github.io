@@ -144,10 +144,11 @@
     const bar = document.getElementById('progress');
     const topbar = document.getElementById('topbar');
     let queued = false;
+      let scrollMax = null;
 
     function update() {
       queued = false;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const max = scrollMax !== null ? scrollMax : (scrollMax = document.documentElement.scrollHeight - window.innerHeight);
       const p = max > 0 ? clamp(window.scrollY / max, 0, 1) : 0;
       if (bar) bar.style.transform = `scaleX(${p})`;
       if (topbar) topbar.classList.toggle('is-stuck', window.scrollY > 24);
@@ -526,13 +527,13 @@
     if (tg) {
       let queued = false;
       const paint = () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const max = scrollMax !== null ? scrollMax : (scrollMax = document.documentElement.scrollHeight - window.innerHeight);
         tg.style.setProperty('--p', (max > 0 ? clamp(window.scrollY / max, 0, 1) : 0).toFixed(4));
         queued = false;
       };
       const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
       window.addEventListener('scroll', ask, { passive: true });
-      window.addEventListener('resize', ask);
+      window.addEventListener('resize', () => { scrollMax = null; });
       paint();
     }
 
@@ -564,14 +565,32 @@
     }
 
     // line-by-line stagger; instant under reduced motion
+        // batch write - all lines rendered in next rAF frame to avoid setTimeout jank
     function print(lines, cls) {
-      lines.forEach((line, i) => {
-        if (reduceMotion) write(line, cls);
-        else setTimeout(() => write(line, cls), i * 34);
-      });
-    }
-
-    function run(raw) {
+  if (reduceMotion) {
+    lines.forEach((line) => write(line, cls));
+  } else {
+    // queue all writes for next rAF to avoid jank from many setTimeouts
+    const rows = lines.map((line) => {
+      const row = document.createElement('div');
+      if (cls) row.className = cls;
+      if (line && line.href) {
+        const a = document.createElement('a');
+        a.href = line.href;
+        a.textContent = line.text;
+        if (/^https?:/i.test(line.href)) { a.target = '_blank'; a.rel = 'noopener'; }
+        row.appendChild(a);
+      } else {
+        row.textContent = line === '' ? '\u00a0' : (typeof line === 'string' ? line : line.text);
+      }
+      return row;
+    });
+    requestAnimationFrame(() => {
+      rows.forEach((row) => { out.appendChild(row); });
+      out.scrollTop = out.scrollHeight;
+    });
+  }
+}function run(raw) {
       const cmd = raw.trim().toLowerCase();
       write('$ ' + raw, 't-cmd');
       if (!cmd) return;
