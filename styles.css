@@ -219,52 +219,71 @@ ul, ol { list-style: none; }
 }
 .hero__orbits svg { width: 100%; height: 100%; display: block; }
 
-.hero__figure {
+/* receding architectural portal — line work only, no figure */
+.hero__monument {
   --px: 0px;
   --py: 0px;
   position: absolute;
   top: 50%;
-  right: 12vw;
-  height: min(118vh, 78vw);
-  aspect-ratio: 1187 / 1536;
+  right: 4vw;
+  width: min(42vw, 560px);
+  aspect-ratio: 600 / 900;
   transform: translate3d(var(--px), calc(-50% + var(--py)), 0);
   z-index: 2;
   will-change: transform;
   pointer-events: none;
 }
 
-.hero__halo,
-.hero__veil {
-  position: absolute;
-  inset: 0;
+.hero__monument-svg {
+  position: relative;
+  z-index: 2;
   width: 100%;
   height: 100%;
-}
-.hero__halo { z-index: 1; }
-.hero__veil {
-  z-index: 2;
-  object-fit: contain;
-  filter: contrast(1.04) brightness(1.02);
-  transform-origin: 50% 82%;
-  animation: veilBreathe 19s ease-in-out infinite alternate;
+  display: block;
+  animation: monumentBreathe 26s ease-in-out infinite alternate;
 }
 
-.hero__glow {
+/* the vanishing point: a narrow crimson slit of light */
+.hero__monument-slit {
   position: absolute;
-  left: 48%;
-  top: 31%;
-  width: 78%;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 15%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  background: linear-gradient(180deg, transparent, var(--red) 18%, #ff7a5e 50%, var(--red) 82%, transparent);
+  box-shadow: 0 0 30px rgba(213, 31, 50, 0.8), 0 0 90px rgba(213, 31, 50, 0.42);
+  animation: slitPulse 7s ease-in-out infinite alternate;
+}
+
+.hero__monument-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 74%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  z-index: 0;
-  background: radial-gradient(circle, rgba(244, 244, 244, 0.10), rgba(244, 244, 244, 0.03) 46%, transparent 68%);
-  filter: blur(18px);
+  z-index: 1;
+  background: radial-gradient(circle, rgba(213, 31, 50, 0.34), rgba(213, 31, 50, 0.10) 42%, transparent 68%);
+  filter: blur(24px);
   pointer-events: none;
+  animation: glowPulse 9s ease-in-out infinite alternate;
 }
 
-@keyframes veilBreathe {
-  from { transform: scale(1) translateY(0); }
-  to { transform: scale(1.014) translateY(-5px); }
+@keyframes glowPulse {
+  from { opacity: 0.75; }
+  to { opacity: 1; }
+}
+
+@keyframes monumentBreathe {
+  from { transform: scale(1); opacity: 0.92; }
+  to { transform: scale(1.012); opacity: 1; }
+}
+
+@keyframes slitPulse {
+  from { opacity: 0.72; box-shadow: 0 0 18px rgba(213, 31, 50, 0.5), 0 0 54px rgba(213, 31, 50, 0.22); }
+  to { opacity: 1; box-shadow: 0 0 30px rgba(213, 31, 50, 0.75), 0 0 88px rgba(213, 31, 50, 0.36); }
 }
 
 .hero__kanji {
@@ -1365,7 +1384,7 @@ ul, ol { list-style: none; }
 
 @media (max-width: 1180px) {
   .hero__copy { width: min(60vw, 720px); }
-  .hero__figure { right: 6vw; height: min(112vh, 76vw); }
+  .hero__monument { right: 2vw; width: min(44vw, 520px); }
   .hero__orbits { left: 60%; }
   .hero__kanji { top: 14vh; }
   .hero__kanji-big { font-size: clamp(5rem, 14vw, 11rem); }
@@ -1406,16 +1425,17 @@ ul, ol { list-style: none; }
   }
 
   .hero__band {
-    left: 46%;
-    width: clamp(48px, 13vw, 86px);
+    left: 17%;
+    width: clamp(44px, 11vw, 74px);
+    opacity: 0.75;
     clip-path: polygon(8% 0, 100% 0, 92% 40%, 100% 70%, 86% 100%, 0 100%, 8% 58%, 0 24%);
   }
 
-  .hero__figure {
+  .hero__monument {
     top: 50%;
     right: auto;
-    left: 50%;
-    height: 128%;
+    left: 56%;
+    width: 84%;
     transform: translate3d(calc(-50% + var(--px)), calc(-50% + var(--py)), 0);
   }
 
@@ -1426,11 +1446,11 @@ ul, ol { list-style: none; }
 
   .hero__kanji {
     top: 6%;
-    right: -2vw;
+    right: 10px;
     z-index: 1;
     opacity: 0.9;
   }
-  .hero__kanji-big { font-size: clamp(4.2rem, 22vw, 9rem); }
+  .hero__kanji-big { font-size: clamp(3.4rem, 15vw, 6rem); }
   .hero__kanji-vert { display: none; }
 
   .hero__plus { display: none; }
@@ -1512,11 +1532,11 @@ ul, ol { list-style: none; }
 
   .js .reveal { opacity: 1; transform: none; }
   .js .plate.reveal { clip-path: none; }
-  .hero__veil { animation: none; }
+  .hero__monument-svg, .hero__monument-slit { animation: none; }
   .ticker__track { animation: none; }
   .hero__scroll-dot::after { animation: none; opacity: 0.8; }
   .contact__underscore { animation: none; opacity: 1; }
   .contact__orbit svg, .contact__topmark svg { animation: none; }
   .contact__shimmer { transform: translateX(-50%); }
-  .hero__figure, .hero__kanji { transform: none; }
+  .hero__monument, .hero__kanji { transform: none; }
 }
