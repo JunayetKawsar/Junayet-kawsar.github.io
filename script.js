@@ -11,6 +11,63 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   /* ---------------------------------------------------------
+     ADD-ON: terminal content — the one place to edit copy.
+     Each entry is an array of lines; an item may be
+       { text, href }   for a clickable link, or
+       ''               for a blank line.
+     --------------------------------------------------------- */
+  const TERM = {
+    whoami: [
+      'Junayet Kawsar',
+      'Vibe coder · Cyber-security major · Dhaka, Bangladesh',
+      'Security-minded architecture, fast prototyping, lean software.'
+    ],
+    projects: [
+      '[1] Ultra-light Linux OS',
+      '    a lean desktop built to stay out of the way',
+      '[2] This portfolio',
+      '    vanilla HTML/CSS/JS, no trackers, no frameworks',
+      '',
+      'More on GitHub — type  github'
+    ],
+    certs: [
+      '✓ Wiz bug bounty certified',
+      '✓ Cisco ethical hacking'
+    ],
+    stack: [
+      'Vanilla · Linux · Web',
+      'Focus: security-minded builds, minimal dependencies'
+    ],
+    contact: [
+      { text: 'email     junayet.github.io@gmail.com', href: 'mailto:junayet.github.io@gmail.com' },
+      { text: 'telegram  @Junayet_Kawsar', href: 'https://t.me/Junayet_Kawsar' },
+      { text: 'github    @JunayetKawsar', href: 'https://github.com/JunayetKawsar' }
+    ],
+    github: [
+      { text: 'github.com/JunayetKawsar', href: 'https://github.com/JunayetKawsar' }
+    ]
+  };
+
+  const TERM_HELP = [
+    'Available commands:',
+    '  help      this list',
+    '  whoami    who am I',
+    '  projects  things I build',
+    '  certs     certifications',
+    '  stack     tools I use',
+    '  contact   get in touch',
+    '  github    my code',
+    '  clear     clear the screen',
+    '  exit      close terminal'
+  ];
+
+  const TERM_WELCOME = [
+    '異端 terminal — Junayet Kawsar',
+    'Type help to get started.',
+    ''
+  ];
+
+  /* ---------------------------------------------------------
      Camera parallax (pointer + scroll), very restrained
      --------------------------------------------------------- */
 
@@ -462,6 +519,100 @@
     }
   }
 
+  /* --- ADD-ON: tategaki progress + terminal easter egg --------- */
+  function initExtras() {
+    // vertical rail: write scroll progress into --p (rAF-throttled)
+    const tg = document.querySelector('.tg');
+    if (tg) {
+      let queued = false;
+      const paint = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        tg.style.setProperty('--p', (max > 0 ? clamp(window.scrollY / max, 0, 1) : 0).toFixed(4));
+        queued = false;
+      };
+      const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+      window.addEventListener('scroll', ask, { passive: true });
+      window.addEventListener('resize', ask);
+      paint();
+    }
+
+    const panel = document.getElementById('term');
+    const out = document.getElementById('termOut');
+    const input = document.getElementById('termCmd');
+    const btn = document.getElementById('termBtn');
+    const closeBtn = document.getElementById('termClose');
+    if (!panel || !out || !input || !btn) return;
+
+    const history = [];
+    let hIndex = 0, booted = false;
+
+    // all output built with textContent, never innerHTML
+    function write(item, cls) {
+      const row = document.createElement('div');
+      if (cls) row.className = cls;
+      if (item && item.href) {
+        const a = document.createElement('a');
+        a.href = item.href;
+        a.textContent = item.text;
+        if (/^https?:/i.test(item.href)) { a.target = '_blank'; a.rel = 'noopener'; }
+        row.appendChild(a);
+      } else {
+        row.textContent = item === '' ? '\u00a0' : (typeof item === 'string' ? item : item.text);
+      }
+      out.appendChild(row);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    // line-by-line stagger; instant under reduced motion
+    function print(lines, cls) {
+      lines.forEach((line, i) => {
+        if (reduceMotion) write(line, cls);
+        else setTimeout(() => write(line, cls), i * 34);
+      });
+    }
+
+    function run(raw) {
+      const cmd = raw.trim().toLowerCase();
+      write('$ ' + raw, 't-cmd');
+      if (!cmd) return;
+      history.push(raw); hIndex = history.length;
+      if (cmd === 'help') print(TERM_HELP, 't-dim');
+      else if (cmd === 'clear') out.textContent = '';
+      else if (cmd === 'exit' || cmd === 'quit') close();
+      else if (cmd.indexOf('sudo') === 0) print(['Nice try. Permission denied — this portfolio is hardened.'], 't-err');
+      else if (Object.prototype.hasOwnProperty.call(TERM, cmd)) print(TERM[cmd], 't-ok');
+      else print(['command not found: ' + cmd.slice(0, 40), 'Type help to see available commands.'], 't-err');
+    }
+
+    function open() {
+      panel.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      if (!booted) { booted = true; print(TERM_WELCOME, 't-ghost'); }
+      input.focus();
+    }
+    function close() {
+      panel.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+
+    btn.addEventListener('click', () => (panel.hidden ? open() : close()));
+    closeBtn.addEventListener('click', close);
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { run(input.value); input.value = ''; }
+      else if (e.key === 'ArrowUp' && history.length) { e.preventDefault(); hIndex = Math.max(0, hIndex - 1); input.value = history[hIndex] || ''; }
+      else if (e.key === 'ArrowDown' && history.length) { e.preventDefault(); hIndex = Math.min(history.length, hIndex + 1); input.value = history[hIndex] || ''; }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const t = e.target;
+      const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+      if (e.key === 'Escape' && !panel.hidden) { close(); return; }
+      if ((e.key === '\u0060' || e.key === '~') && !typing) { e.preventDefault(); panel.hidden ? open() : close(); }
+    });
+  }
+
   /* ---------------------------------------------------------
      Boot
      --------------------------------------------------------- */
@@ -474,6 +625,7 @@
     initCopy();
     initContact();
     initContactStage();
+    initExtras();
   }
 
   if (document.readyState === 'loading') {
