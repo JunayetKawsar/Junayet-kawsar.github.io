@@ -934,11 +934,14 @@ ul, ol { list-style: none; }
 }
 
 .contact__figure {
-  /* lone silhouette beneath the gate, centred on the torii opening */
+  /* lone silhouette beneath the gate, centred on the torii opening.
+     Feet sit on the far rock ridge just above the card row, so the
+     full upper body reads against the moon instead of hiding
+     behind the panels. */
   position: absolute;
   left: calc(88% - min(22vw, 300px) - min(6.5vw, 95px));
-  bottom: 13.5%;
-  width: min(13vw, 190px);
+  bottom: 25%;
+  width: min(11.5vw, 168px);
   will-change: transform;
 }
 .contact__figure svg { width: 100%; height: auto; display: block; }
@@ -976,6 +979,7 @@ ul, ol { list-style: none; }
     linear-gradient(to bottom, rgba(255, 62, 52, 0.3), rgba(255, 62, 52, 0.05) 68%, transparent);
   -webkit-mask-image: linear-gradient(to bottom, black, transparent 94%);
   mask-image: linear-gradient(to bottom, black, transparent 94%);
+  filter: blur(5px);
   animation: shimmer 3.4s ease-in-out infinite alternate;
 }
 @keyframes shimmer {
@@ -1041,6 +1045,7 @@ ul, ol { list-style: none; }
   text-transform: uppercase;
   color: var(--grey);
 }
+.contact__index { color: var(--white); }
 .contact__index b {
   font-family: var(--font-d);
   font-weight: 800;
@@ -1070,7 +1075,7 @@ ul, ol { list-style: none; }
 .contact__title {
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: clamp(3rem, 8.2vw, 7.8rem);
+  font-size: clamp(3rem, 9vw, 8.6rem);
   line-height: 1.04;
   letter-spacing: 0.015em;
   text-transform: uppercase;
@@ -1087,11 +1092,17 @@ ul, ol { list-style: none; }
 .contact__underscore {
   color: var(--red);
   display: inline-block;
-  animation: underscoreBlink 1.3s step-end infinite;
+  position: relative;
 }
-@keyframes underscoreBlink {
-  0%, 54% { opacity: 1; }
-  55%, 100% { opacity: 0; }
+/* thicken the hair-thin serif underscore so it reads at any scale */
+.contact__underscore::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.06em;
+  height: 0.055em;
+  background: var(--red);
 }
 
 .contact__sub {
@@ -1106,7 +1117,7 @@ ul, ol { list-style: none; }
 }
 .contact__jp-line {
   font-family: var(--font-serif);
-  font-size: clamp(0.84rem, 1.25vw, 1.06rem);
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
   letter-spacing: 0.14em;
   color: var(--grey);
   margin-top: 10px;
@@ -1172,11 +1183,11 @@ ul, ol { list-style: none; }
 }
 .ccard__arrow {
   margin-left: auto;
-  font-size: 1.05rem;
-  line-height: 1;
   color: var(--grey);
   transition: transform 320ms var(--ease), color 320ms var(--ease);
 }
+.ccard__arrow svg { width: 15px; height: 15px; display: block; }
+.arr-s { width: 12px; height: 12px; display: inline-block; vertical-align: -1px; }
 .ccard__link:hover .ccard__arrow,
 .ccard__link:focus-visible .ccard__arrow {
   color: var(--red);
@@ -1292,7 +1303,7 @@ ul, ol { list-style: none; }
   .contact__water { height: 18%; }
   .contact__shimmer { left: 62%; width: 130px; }
   .contact__orbit { width: 110vw; right: -18%; top: 2%; }
-  .contact__cards { grid-template-columns: 1fr; max-width: 540px; }
+  .contact__cards { grid-template-columns: 1fr; max-width: 540px; padding-top: min(64vw, 330px); }
   .ccard__link { min-height: 0; }
   .contact__title { font-size: clamp(2.7rem, 12.5vw, 4.4rem); }
   .contact__vert { display: none; }
