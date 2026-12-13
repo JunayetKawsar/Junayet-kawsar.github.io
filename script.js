@@ -57,6 +57,11 @@
     '  stack     tools I use',
     '  contact   get in touch',
     '  github    my code',
+    '  ctf       hidden hunt — 3 stages (ctf hint / ctf reset)',
+    '  ls        list files (ls -a shows hidden)',
+    '  cat       read a file: cat <file>',
+    '  decode    decode --b64|--hex|--rev <text>',
+    '  answer    submit a fragment: answer <word>',
     '  clear     clear the screen',
     '  exit      close terminal'
   ];
@@ -64,7 +69,37 @@
   const TERM_WELCOME = [
     '異端 terminal — Junayet Kawsar',
     'Type help to get started.',
+    'Psst — a hidden CTF is running here. Type: ctf',
     ''
+  ];
+
+  /* ---------------------------------------------------------
+     CTF: 3-stage terminal hunt.
+     A fake filesystem holds one encoded word per stage.
+     Decode it, then `answer <word>` unlocks the next stage.
+     Progress persists in localStorage.
+     --------------------------------------------------------- */
+  const CTF_KEY = 'jk-ctf-v1';
+  const CTF_STAGES = [
+    {
+      word: 'recon', file: 'fragment1.txt', blob: 'UkVDT04=',
+      hint: 'Run ls, then cat fragment1.txt and decode its blob with the --b64 flag.'
+    },
+    {
+      word: 'shadow', file: 'locked.txt', blob: 'WODAHS',
+      hint: 'locked.txt is open now. Its text, read backwards, is the fragment.'
+    },
+    {
+      word: 'signal', file: '.hidden', blob: '5349474e414c',
+      hint: 'Run ls -a to reveal hidden files, cat .hidden, then decode with --hex.'
+    }
+  ];
+  const CTF_FLAG = 'JK{r3c0n_5h4d0w_51gn4l}';
+  const CTF_README = [
+    'CTF ARCHIVE — read me first',
+    '3 fragments are hidden in this terminal.',
+    'Flow: ls -> cat <file> -> decode --b64/--hex/--rev <text> -> answer <word>',
+    'Stuck? Type: ctf hint'
   ];
 
   /* ---------------------------------------------------------
@@ -94,15 +129,18 @@
       const r = hero.getBoundingClientRect();
       pointerX = ((e.clientX - r.left) / r.width - 0.5) * 2;
       pointerY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      kick();
     }, { passive: true });
 
     hero.addEventListener('pointerleave', () => {
       pointerX = 0;
       pointerY = 0;
+      kick();
     }, { passive: true });
 
     window.addEventListener('scroll', () => {
       scrollY = window.scrollY;
+      kick();
     }, { passive: true });
 
     function tick() {
@@ -131,9 +169,6 @@
       if (!raf) raf = requestAnimationFrame(tick);
     }
 
-    hero.addEventListener('pointermove', kick, { passive: true });
-    hero.addEventListener('pointerleave', kick, { passive: true });
-    window.addEventListener('scroll', kick, { passive: true });
   }
 
   /* ---------------------------------------------------------
@@ -144,7 +179,7 @@
     const bar = document.getElementById('progress');
     const topbar = document.getElementById('topbar');
     let queued = false;
-      let scrollMax = null;
+    let scrollMax = null;
 
     function update() {
       queued = false;
@@ -161,7 +196,7 @@
       }
     }, { passive: true });
 
-    window.addEventListener('resize', update, { passive: true });
+    window.addEventListener('resize', () => { scrollMax = null; update(); }, { passive: true });
     update();
   }
 
@@ -358,7 +393,13 @@
       }
 
       resize();
-      window.addEventListener('resize', resize, { passive: true });
+      // rAF-throttled: resize fires many times/sec while dragging
+      let resizeQueued = false;
+      window.addEventListener('resize', () => {
+        if (resizeQueued) return;
+        resizeQueued = true;
+        requestAnimationFrame(() => { resizeQueued = false; resize(); });
+      }, { passive: true });
 
       if ('IntersectionObserver' in window) {
         new IntersectionObserver((entries) => {
@@ -526,6 +567,7 @@
     const tg = document.querySelector('.tg');
     if (tg) {
       let queued = false;
+      let scrollMax = null;
       const paint = () => {
         const max = scrollMax !== null ? scrollMax : (scrollMax = document.documentElement.scrollHeight - window.innerHeight);
         tg.style.setProperty('--p', (max > 0 ? clamp(window.scrollY / max, 0, 1) : 0).toFixed(4));
@@ -547,8 +589,27 @@
     const history = [];
     let hIndex = 0, booted = false;
 
+    /* --- CTF progress (persisted, sequential stages) --- */
+    const solved = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(CTF_KEY) || '[]');
+      if (Array.isArray(saved)) {
+        saved.forEach((w) => {
+          if (CTF_STAGES.some((s) => s.word === w)) solved.add(w);
+        });
+      }
+    } catch (e) { /* storage unavailable: progress just won't persist */ }
+
+    function saveProgress() {
+      try { localStorage.setItem(CTF_KEY, JSON.stringify(Array.from(solved))); } catch (e) { /* ignore */ }
+    }
+    function nextStage() {
+      const idx = CTF_STAGES.findIndex((s) => !solved.has(s.word));
+      return idx === -1 ? null : { stage: CTF_STAGES[idx], idx };
+    }
+
     // all output built with textContent, never innerHTML
-    function write(item, cls) {
+    function makeRow(item, cls) {
       const row = document.createElement('div');
       if (cls) row.className = cls;
       if (item && item.href) {
@@ -560,45 +621,130 @@
       } else {
         row.textContent = item === '' ? '\u00a0' : (typeof item === 'string' ? item : item.text);
       }
-      out.appendChild(row);
-      out.scrollTop = out.scrollHeight;
+      return row;
     }
 
-    // line-by-line stagger; instant under reduced motion
-        // batch write - all lines rendered in next rAF frame to avoid setTimeout jank
-    function print(lines, cls) {
-  if (reduceMotion) {
-    lines.forEach((line) => write(line, cls));
-  } else {
-    // queue all writes for next rAF to avoid jank from many setTimeouts
-    const rows = lines.map((line) => {
-      const row = document.createElement('div');
-      if (cls) row.className = cls;
-      if (line && line.href) {
-        const a = document.createElement('a');
-        a.href = line.href;
-        a.textContent = line.text;
-        if (/^https?:/i.test(line.href)) { a.target = '_blank'; a.rel = 'noopener'; }
-        row.appendChild(a);
-      } else {
-        row.textContent = line === '' ? '\u00a0' : (typeof line === 'string' ? line : line.text);
-      }
-      return row;
-    });
-    requestAnimationFrame(() => {
-      rows.forEach((row) => { out.appendChild(row); });
+    // one DocumentFragment append per command = one reflow, no rAF wait.
+    // DOM is capped so long sessions can't grow unbounded.
+    function appendRows(rows) {
+      const frag = document.createDocumentFragment();
+      rows.forEach((row) => frag.appendChild(row));
+      out.appendChild(frag);
+      while (out.childElementCount > 300) out.firstElementChild.remove();
       out.scrollTop = out.scrollHeight;
-    });
-  }
-}function run(raw) {
-      const cmd = raw.trim().toLowerCase();
+    }
+    function write(item, cls) { appendRows([makeRow(item, cls)]); }
+    function print(lines, cls) { appendRows(lines.map((line) => makeRow(line, cls))); }
+
+    /* --- CTF: fake filesystem + commands --- */
+    function ctfFile(name) {
+      const s1 = CTF_STAGES[0], s2 = CTF_STAGES[1], s3 = CTF_STAGES[2];
+      if (name === 'readme.txt') return CTF_README;
+      if (name === s1.file) return ['Fragment 1/3 — base64:', s1.blob, 'Decode it: decode --b64 ' + s1.blob];
+      if (name === s2.file) {
+        if (!solved.has(s1.word)) return ['[locked] Solve stage 1 first. Type: ctf'];
+        return ['Fragment 2/3 — reversed:', s2.blob, 'Read me backwards, then answer.'];
+      }
+      if (name === s3.file) {
+        if (!solved.has(s2.word)) return ['[encrypted] Solve stage 2 first. Type: ctf'];
+        return ['Fragment 3/3 — hex:', s3.blob, 'Decode it: decode --hex ' + s3.blob];
+      }
+      return null;
+    }
+    function ctfLs(all) {
+      const files = ['readme.txt', CTF_STAGES[0].file, CTF_STAGES[1].file];
+      if (all) files.push(CTF_STAGES[2].file);
+      print([files.join('   ')], 't-dim');
+    }
+    function ctfCat(name) {
+      if (!name) { print(['Usage: cat <file> — run ls first.'], 't-err'); return; }
+      const lines = ctfFile(name);
+      if (!lines) print(['cat: ' + name.slice(0, 40) + ': No such file or directory'], 't-err');
+      else print(lines, name === 'readme.txt' ? 't-dim' : 't-ok');
+    }
+    function ctfDecode(args) {
+      const mode = (args[0] || '').toLowerCase();
+      const text = args.slice(1).join(' ').trim();
+      if (!text || (mode !== '--b64' && mode !== '--hex' && mode !== '--rev')) {
+        print(['Usage: decode --b64|--hex|--rev <text>', 'Stuck? Type: ctf hint'], 't-err');
+        return;
+      }
+      try {
+        let decoded = '';
+        if (mode === '--rev') {
+          decoded = Array.from(text).reverse().join('');
+        } else if (mode === '--hex') {
+          const hex = text.replace(/\s+/g, '');
+          if (!/^[0-9a-fA-F]+$/.test(hex) || hex.length % 2) throw new Error('bad hex');
+          for (let i = 0; i < hex.length; i += 2) decoded += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16));
+        } else {
+          decoded = atob(text.replace(/\s+/g, ''));
+        }
+        if (!decoded) throw new Error('empty');
+        print([decoded], 't-ok');
+      } catch (e) {
+        print(['decode failed: invalid ' + mode + ' input. Type: ctf hint'], 't-err');
+      }
+    }
+    function ctfAnswer(arg) {
+      const word = (arg || '').trim().toLowerCase();
+      if (!word) { print(['Usage: answer <fragment>', 'Stuck? Type: ctf hint'], 't-err'); return; }
+      const next = nextStage();
+      if (!next) { print(['All fragments found. The flag:', CTF_FLAG], 't-flag'); return; }
+      if (word !== next.stage.word) {
+        print(['✗ Wrong fragment — stage ' + (next.idx + 1) + '/3 is still locked.', 'Type: ctf hint'], 't-err');
+        return;
+      }
+      solved.add(next.stage.word);
+      saveProgress();
+      if (next.idx === CTF_STAGES.length - 1) {
+        print(['✓ All 3 fragments recovered.', '', 'FLAG  ' + CTF_FLAG, 'Screenshot it — then say hi: contact / github. Type ctf reset to replay.'], 't-flag');
+      } else {
+        print(['✓ Fragment ' + (next.idx + 1) + '/3 accepted: ' + next.stage.word.toUpperCase(), 'Stage ' + (next.idx + 2) + ' unlocked. Type: ctf'], 't-ok');
+      }
+    }
+    function ctfCmd(arg) {
+      if (arg === 'reset') {
+        solved.clear(); saveProgress();
+        print(['CTF progress reset. Type ctf to start again.'], 't-dim'); return;
+      }
+      const next = nextStage();
+      if (arg === 'hint') {
+        print(next ? ['Hint — stage ' + (next.idx + 1) + '/3: ' + next.stage.hint] : ['No hints left — you already found it: ' + CTF_FLAG], 't-dim'); return;
+      }
+      if (arg === 'flag') {
+        if (next) print(['Fragments: ' + solved.size + '/3. Solve all 3 stages to reveal the flag.'], 't-err');
+        else print(['FLAG  ' + CTF_FLAG], 't-flag');
+        return;
+      }
+      if (!next) {
+        print(['CTF complete ✓', 'FLAG  ' + CTF_FLAG, 'Type ctf reset to play again.'], 't-flag'); return;
+      }
+      print([
+        'CTF // terminal hunt — 3 fragments hidden in this terminal.',
+        'Progress: ' + solved.size + '/3 fragments',
+        'Tools: ls · cat <file> · decode --b64/--hex/--rev <text> · answer <word>',
+        'Start: ls    Stuck: ctf hint    Restart: ctf reset'
+      ], 't-dim');
+    }
+
+    function run(raw) {
+      const trimmed = raw.trim();
       write('$ ' + raw, 't-cmd');
-      if (!cmd) return;
+      if (!trimmed) return;
       history.push(raw); hIndex = history.length;
+      const parts = trimmed.split(/\s+/);
+      const cmd = parts[0].toLowerCase();
+      const arg = parts.slice(1).join(' ');
       if (cmd === 'help') print(TERM_HELP, 't-dim');
       else if (cmd === 'clear') out.textContent = '';
       else if (cmd === 'exit' || cmd === 'quit') close();
-      else if (cmd.indexOf('sudo') === 0) print(['Nice try. Permission denied — this portfolio is hardened.'], 't-err');
+      else if (cmd === 'sudo') print(['Nice try. Permission denied — this portfolio is hardened.'], 't-err');
+      else if (cmd === 'ctf') ctfCmd(arg.toLowerCase());
+      else if (cmd === 'ls') ctfLs(arg === '-a' || arg === '--all');
+      else if (cmd === 'cat') ctfCat((parts[1] || '').toLowerCase());
+      else if (cmd === 'decode') ctfDecode(parts.slice(1));
+      else if (cmd === 'answer' || cmd === 'submit') ctfAnswer(arg);
       else if (Object.prototype.hasOwnProperty.call(TERM, cmd)) print(TERM[cmd], 't-ok');
       else print(['command not found: ' + cmd.slice(0, 40), 'Type help to see available commands.'], 't-err');
     }

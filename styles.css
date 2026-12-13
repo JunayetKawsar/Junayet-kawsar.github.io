@@ -1605,6 +1605,7 @@ ul, ol { list-style: none; }
 .term__out .t-cmd, .term__out .t-ok { color: var(--white); }
 .term__out .t-err { color: var(--red); }
 .term__out .t-dim, .term__out .t-ghost { color: var(--grey-2); }
+.term__out .t-flag { color: var(--red); font-family: var(--font-m); font-weight: 700; }
 .term__out a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
 .term__out a:hover { color: var(--red); }
 .term__in { display: flex; gap: 8px; padding: 9px 11px; border-top: 1px solid var(--line); }

@@ -19,6 +19,20 @@ python3 -m http.server 8080
 npx serve .
 ```
 
+## Terminal CTF easter egg
+
+Click `>_` (bottom-left) to open the terminal. Hidden hunt:
+
+```
+ls            list files (ls -a shows hidden)
+cat <file>    read a fragment
+decode --b64|--hex|--rev <text>   decode a fragment
+answer <word> submit a fragment
+ctf           start / hint / reset
+```
+
+3 fragments → final flag.
+
 ## GitHub Pages
 
 Push to `JunayetKawsar/Junayet-kawsar.github.io` on the `main` branch (`/` root) to publish via GitHub Pages.
